@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>İyi Ki Doğdun</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="particle-canvas"></canvas>
+
+  <!-- Geri Sayım Sesi (assets/saat.mp3 - %15 Ses) -->
+  <audio id="clock-sound" loop preload="auto" playsinline>
+    <source src="assets/saat.mp3" type="audio/mpeg" />
+  </audio>
+
+  <!-- Ana Arka Plan Müziği (assets/sarkı.mp3 - %25 Ses) -->
+  <audio id="bg-music" loop preload="auto" playsinline>
+    <source src="assets/sarkı.mp3" type="audio/mpeg" />
+    <source src="assets/sarki.mp3" type="audio/mpeg" />
+  </audio>
+
+  <!-- Kapanış Ekranı -->
+  <div id="closing-screen" class="closing-screen" aria-hidden="true"></div>
+
+  <!-- Simsiyah Başlangıç ve Geri Sayım Ekranı -->
+  <section id="countdown-screen" class="countdown-screen">
+    <div id="countdown-clock" class="countdown-clock hidden-clock">00.00.08</div>
+  </section>
+
+  <!-- Telefona Özel 5 Sayfalık Ana Uygulama -->
+  <main id="app-shell" class="app-shell hidden">
+    <div id="pages-wrapper" class="pages-wrapper">
+
+      <!-- SAYFA 1: Ana Ekran ve Mektup -->
+      <section class="page active" data-page="0">
+        <div class="page-scroll">
+          <div class="page-inner page-1-inner">
+            <div class="date-label" aria-label="10.12.1999">
+              <span>10.</span>
+              <span>12.</span>
+              <span>1999</span>
+            </div>
+
+            <header class="hero-section">
+              <p class="eyebrow">İYİ Kİ VARSIN GÜZELİM</p>
+              <h1 class="main-title">İyi Ki Doğdun</h1>
+            </header>
+
+            <div class="letter-body">
+              <p>
+                Hayatımda sırtımı yaslayabileceğim, varlığıyla bana her zaman güç veren bir insansın. Bugüne kadar paylaştığımız her an, güldüğümüz her saçma şey ve her kavgamız benim için paha biçilemez.<br />
+                İyi ki hayatımda senin gibi bir ablam var. Bazen tek bir sözünle içimi rahatlatman, bazen hiçbir şey söylemeden yanımda olman, bana kendimi ne kadar güvende ve şanslı hissettirdiğini anlatmaya yetmez.
+              </p>
+              <p>
+                Sen sadece ablam değil, aynı zamanda en büyük desteklerimden, en kıymetli sırdaşlarımdan ve hayatımın en güzel şanslarından birisin. Ne yaşarsak yaşayalım, aramızdaki bu güzel bağın hiç değişmemesini umuyorum.
+              </p>
+              <p>
+                Yeni yaşında yüzünden gülümseme, kalbinden huzur hiç eksik olmasın. Hayat karşına hep güzellikler çıkarsın, emek verdiğin her şey gönlünce olsun. Dilerim bu yaşın, kalbinin en güzel dileklerinin gerçeğe dönüştüğü, kendini çok sevildiğin ve değer gördüğün kadar mutlu hissettiğin bir yıl olur.
+              </p>
+              <p>
+                Her zaman hak ettiğin güzelliklerle karşılaş, hiç üzülme ve ne olursa olsun hayallerinden vazgeçme. Ben her zaman yanında olacağım. Seni çok ama çok seviyorum.<br />
+                İyi ki doğdun ablam. 🩷
+              </p>
+            </div>
+
+            <div class="page-1-action">
+              <button type="button" id="page1-next-btn" class="action-btn">Devam Et</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SAYFA 2: 3D Anı Kitabı (Fotoğraf Albümü) -->
+      <section class="page" data-page="1">
+        <div class="page-inner page-2-inner">
+          <div class="book-scene">
+            <div id="memory-book" class="memory-book" aria-label="3D Anı Kitabı">
+              <!-- Kitabın Sağ Kenar Kalınlık Katmanı -->
+              <div class="book-thickness" aria-hidden="true"></div>
+
+              <!-- KAPAK SAYFASI (Sheet 0) -->
+              <article class="book-sheet cover-sheet" data-sheet="0">
+                <div class="sheet-spine-shadow"></div>
+                <div class="cover-border">
+                  <span class="cover-corner tl"></span>
+                  <span class="cover-corner tr"></span>
+                  <span class="cover-corner bl"></span>
+                  <span class="cover-corner br"></span>
+
+                  <div class="cover-emblem" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.5">
+                      <path d="M12 20.5C12 20.5 3.5 15 3.5 8.8C3.5 6.1 5.6 4 8.2 4C9.8 4 11.2 4.8 12 6C12.8 4.8 14.2 4 15.8 4C18.4 4 20.5 6.1 20.5 8.8C20.5 15 12 20.5 12 20.5Z" />
+                    </svg>
+                  </div>
+                  <span class="cover-open-hint">Açmak için yana kaydır</span>
+                </div>
+                <div class="sheet-shade"></div>
+              </article>
+
+              <!-- FOTOĞRAF SAYFASI 1 -->
+              <article class="book-sheet paper-sheet" data-sheet="1">
+                <div class="sheet-spine-shadow"></div>
+                <div class="paper-content">
+                  <div class="paper-header">
+                    <span>ANI DEFTERİ</span>
+                    <span>01 / 07</span>
+                  </div>
+                  <div class="polaroid-slot">
+                    <img data-base="1" alt="Anı 1" />
+                    <div class="empty-slot">
+                      <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.4">
+                        <rect x="3" y="5" width="18" height="14" rx="3" />
+                        <circle cx="9" cy="10" r="1.5" />
+                        <path d="M21 16L16 11L6 19" />
+                      </svg>
+                      <span class="slot-title">1. Fotoğraf</span>
+                      <span class="slot-file">assets/1.jpg</span>
+                    </div>
+                  </div>
+                  <p class="polaroid-caption">En güzel gülüşler...</p>
+                </div>
+                <div class="sheet-shade"></div>
+              </article>
+
+              <!-- FOTOĞRAF SAYFASI 2 -->
+              <article class="book-sheet paper-sheet" data-sheet="2">
+                <div class="sheet-spine-shadow"></div>
+                <div class="paper-content">
+                  <div class="paper-header">
+                    <span>ANI DEFTERİ</span>
+                    <span>02 / 07</span>
+                  </div>
+                  <div class="polaroid-slot">
+                    <img data-base="2" alt="Anı 2" />
+                    <div class="empty-slot">
+                      <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.4">
+                        <rect x="3" y="5" width="18" height="14" rx="3" />
+                        <circle cx="9" cy="10" r="1.5" />
+                        <path d="M21 16L16 11L6 19" />
+                      </svg>
+                      <span class="slot-title">2. Fotoğraf</span>
+                      <span class="slot-file">assets/2.jpg</span>
+                    </div>
+                  </div>
+                  <p class="polaroid-caption">Birlikte her an...</p>
+                </div>
+                <div class="sheet-shade"></div>
+              </article>
+
+              <!-- FOTOĞRAF SAYFASI 3 -->
+              <article class="book-sheet paper-sheet" data-sheet="3">
+                <div class="sheet-spine-shadow"></div>
+                <div class="paper-content">
+                  <div class="paper-header">
+                    <span>ANI DEFTERİ</span>
+                    <span>03 / 07</span>
+                  </div>
+                  <div class="polaroid-slot">
+                    <img data-base="3" alt="Anı 3" />
+                    <div class="empty-slot">
+                      <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.4">
+                        <rect x="3" y="5" width="18" height="14" rx="3" />
+                        <circle cx="9" cy="10" r="1.5" />
+                        <path d="M21 16L16 11L6 19" />
+                      </svg>
+                      <span class="slot-title">3. Fotoğraf</span>
+                      <span class="slot-file">assets/3.jpg</span>
+                    </div>
+                  </div>
+                  <p class="polaroid-caption">Unutulmaz günler...</p>
+                </div>
+                <div class="sheet-shade"></div>
+              </article>
+
+              <!-- FOTOĞRAF SAYFASI 4 -->
+              <article class="book-sheet paper-sheet" data-sheet="4">
+                <div class="sheet-spine-shadow"></div>
+                <div class="paper-content">
+                  <div class="paper-header">
+                    <span>ANI DEFTERİ</span>
+                    <span>04 / 07</span>
+                  </div>
+                  <div class="polaroid-slot">
+                    <img data-base="4" alt="Anı 4" />
+                    <div class="empty-slot">
+                      <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.4">
+                        <rect x="3" y="5" width="18" height="14" rx="3" />
+                        <circle cx="9" cy="10" r="1.5" />
+                        <path d="M21 16L16 11L6 19" />
+                      </svg>
+                      <span class="slot-title">4. Fotoğraf</span>
+                      <span class="slot-file">assets/4.jpg</span>
+                    </div>
+                  </div>
+                  <p class="polaroid-caption">İyi ki varsın...</p>
+                </div>
+                <div class="sheet-shade"></div>
+              </article>
+
+              <!-- FOTOĞRAF SAYFASI 5 -->
+              <article class="book-sheet paper-sheet" data-sheet="5">
+                <div class="sheet-spine-shadow"></div>
+                <div class="paper-content">
+                  <div class="paper-header">
+                    <span>ANI DEFTERİ</span>
+                    <span>05 / 07</span>
+                  </div>
+                  <div class="polaroid-slot">
+                    <img data-base="5" alt="Anı 5" />
+                    <div class="empty-slot">
+                      <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.4">
+                        <rect x="3" y="5" width="18" height="14" rx="3" />
+                        <circle cx="9" cy="10" r="1.5" />
+                        <path d="M21 16L16 11L6 19" />
+                      </svg>
+                      <span class="slot-title">5. Fotoğraf</span>
+                      <span class="slot-file">assets/5.jpg</span>
+                    </div>
+                  </div>
+                  <p class="polaroid-caption">Canım ablam...</p>
+                </div>
+                <div class="sheet-shade"></div>
+              </article>
+
+              <!-- FOTOĞRAF SAYFASI 6 -->
+              <article class="book-sheet paper-sheet" data-sheet="6">
+                <div class="sheet-spine-shadow"></div>
+                <div class="paper-content">
+                  <div class="paper-header">
+                    <span>ANI DEFTERİ</span>
+                    <span>06 / 07</span>
+                  </div>
+                  <div class="polaroid-slot">
+                    <img data-base="6" alt="Anı 6" />
+                    <div class="empty-slot">
+                      <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.4">
+                        <rect x="3" y="5" width="18" height="14" rx="3" />
+                        <circle cx="9" cy="10" r="1.5" />
+                        <path d="M21 16L16 11L6 19" />
+                      </svg>
+                      <span class="slot-title">6. Fotoğraf</span>
+                      <span class="slot-file">assets/6.jpg</span>
+                    </div>
+                  </div>
+                  <p class="polaroid-caption">Her anımız özel...</p>
+                </div>
+                <div class="sheet-shade"></div>
+              </article>
+
+              <!-- FOTOĞRAF SAYFASI 7 -->
+              <article class="book-sheet paper-sheet" data-sheet="7">
+                <div class="sheet-spine-shadow"></div>
+                <div class="paper-content">
+                  <div class="paper-header">
+                    <span>ANI DEFTERİ</span>
+                    <span>07 / 07</span>
+                  </div>
+                  <div class="polaroid-slot">
+                    <img data-base="7" alt="Anı 7" />
+                    <div class="empty-slot">
+                      <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.4">
+                        <rect x="3" y="5" width="18" height="14" rx="3" />
+                        <circle cx="9" cy="10" r="1.5" />
+                        <path d="M21 16L16 11L6 19" />
+                      </svg>
+                      <span class="slot-title">7. Fotoğraf</span>
+                      <span class="slot-file">assets/7.jpg</span>
+                    </div>
+                  </div>
+                  <p class="polaroid-caption">Nice güzel yaşlara...</p>
+                </div>
+                <div class="sheet-shade"></div>
+              </article>
+
+              <!-- ARKA KAPAK (Son Sayfa) -->
+              <article class="book-sheet back-cover-sheet" data-sheet="8">
+                <div class="sheet-spine-shadow"></div>
+                <div class="cover-border back-border">
+                  <p class="back-quote">Hep mutlu kal</p>
+                  <button type="button" id="book-next-btn" class="action-btn">Devam Et</button>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <p id="book-status" class="book-status">Sayfaları yana kaydır</p>
+        </div>
+      </section>
+
+      <!-- SAYFA 3: Mumlu Dilek Ekranı -->
+      <section class="page" data-page="2">
+        <div class="page-inner page-5-inner">
+          <div class="wish-section">
+            <div class="candle-stage">
+              <button type="button" id="flame-btn" class="flame-btn" aria-label="Mumun ateşini üfle">
+                <span class="flame-glow" id="flame-glow"></span>
+                <span class="flame" id="flame"></span>
+              </button>
+              <div class="wick" id="wick"></div>
+              <div class="candle-body">
+                <div class="candle-drip"></div>
+              </div>
+              <div class="candle-plate"></div>
+            </div>
+
+            <p id="candle-hint" class="candle-hint">Dileğini tut ve ateşe dokun</p>
+
+            <p id="wish-result" class="wish-result">
+              Tuttuğun bütün dileklerin kapını çalması dileğiyle...
+            </p>
+
+            <div id="wish-action" class="wish-action">
+              <button type="button" id="close-site-btn" class="action-btn">Devam Et</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- Alttaki 3 Sayfa Yuvarlağı -->
+    <nav class="pagination-dots" aria-label="Sayfalar">
+      <button type="button" class="dot active" data-target="0" aria-label="1. Sayfa"></button>
+      <button type="button" class="dot" data-target="1" aria-label="2. Sayfa"></button>
+      <button type="button" class="dot" data-target="2" aria-label="3. Sayfa"></button>
+    </nav>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
