@@ -51,7 +51,7 @@ function beginExperience() {
   clockSound.volume = CLOCK_VOLUME;
   clockSound.play().catch(() => {});
 
-  // 2. Şarkının (docs/sark.mp3) otomatik çalma kilidini bu dokunuşta çöz ve beklet
+  // 2. Şarkının (assets/sarkı.mp3) otomatik çalma kilidini bu dokunuşta çöz ve beklet
   bgMusic.muted = false;
   bgMusic.volume = 0;
   bgMusic
